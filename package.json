@@ -1,0 +1,1 @@
+{"name":"seaweed-ledger","private":true,"type":"module","engines":{"node":">=24"},"scripts":{"start":"node server.mjs","test":"node --test","check":"node scripts/check.mjs","e2e":"node --test --test-concurrency=1 \"e2e/*.e2e.mjs\""}}

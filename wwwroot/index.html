@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102c30">
+<title>김 생산·판매관리</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body class="signed-out">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#home"><span class="mark" aria-hidden="true">≈</span><span><span id="company-brand">김 생산관리</span><small>김 생산·판매관리</small></span></a>
+  <p id="nav-caption" class="nav-caption" hidden></p>
+  <nav id="nav" aria-label="업무 메뉴"></nav>
+  <nav id="settings-nav" aria-label="관리 메뉴"></nav>
+  <div class="side-foot"><span id="connection">연결 확인 중</span><span>통합 업무 장부</span></div>
+</aside>
+<div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+<main>
+  <header class="top">
+    <button id="toggle" class="secondary mobile" type="button" aria-expanded="false" aria-controls="sidebar">메뉴</button>
+    <span id="mobile-brand" class="mobile-brand"></span>
+    <nav id="workflow-nav" aria-label="업무 구분"></nav>
+    <span id="today"></span>
+    <div id="account-bar" class="actions"></div>
+  </header>
+  <div class="workspace">
+    <div id="notice" role="status" hidden></div>
+    <div id="content"></div>
+  </div>
+</main>
+<dialog id="editor" aria-labelledby="editor-title"><form id="form"></form></dialog>
+<dialog id="details" aria-labelledby="detail-title"><div id="detail-content"></div></dialog>
+<div id="load-print"></div>
+<dialog id="item-manager" aria-labelledby="item-title">
+  <div class="dialog-head"><h2 id="item-title">원초품목 관리</h2><button type="button" class="secondary" data-action="close-items">닫기</button></div>
+  <div class="dialog-body">
+    <div class="alert" id="item-error" role="alert"></div>
+    <form id="item-form" class="actions"><label for="item-name">품목명</label><input id="item-name" required maxlength="1000"><label id="worker-daily-pay-field" for="worker-daily-pay" hidden>일 급여 (원) <input id="worker-daily-pay" inputmode="numeric" maxlength="17"></label><button id="item-submit" type="submit" class="primary">추가</button><button type="button" class="secondary" data-action="reset-item">초기화</button></form>
+    <form id="worker-bulk-pay-form" hidden>
+      <div class="actions"><label for="worker-bulk-pay">공통 일 급여 (원)</label><input id="worker-bulk-pay" inputmode="numeric" maxlength="17" required><button type="submit" class="secondary">전체 적용</button></div>
+    </form>
+    <label id="expense-category-kind-field" hidden><input id="expense-category-kind" form="item-form" type="checkbox"> 종류 입력 필수</label>
+    <div id="item-list"></div>
+  </div>
+</dialog>
+<dialog id="clear-work-names" aria-labelledby="clear-work-names-title">
+  <form id="clear-work-names-form">
+    <div class="dialog-head"><h2 id="clear-work-names-title">근로자 이름 일괄 지우기</h2></div>
+    <div class="dialog-body">
+      <div id="clear-work-names-error" class="alert" role="alert"></div>
+      <p>선택한 근무일의 근로자 칸을 비웁니다. 칸에 적힌 이름과 근무 체크, 적용 일급이 함께 지워지며 변경이력에 남습니다. 지급 기록이 연결된 이름은 보호됩니다.</p>
+      <div class="fields">
+        <label class="field">시작일<input name="from" type="date" required></label>
+        <label class="field">종료일<input name="to" type="date" required></label>
+      </div>
+    </div>
+    <div class="dialog-foot"><button type="button" class="secondary" data-action="cancel-clear-work-names">취소</button><button type="submit" class="danger">이름 지우기</button></div>
+  </form>
+</dialog>
+</body>
+</html>

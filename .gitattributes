@@ -1,0 +1,7 @@
+# Keep LF line endings so files copied to the Linux NAS/Docker build stay unchanged.
+* text=auto eol=lf
+# Windows-only scripts.
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.sqlite binary

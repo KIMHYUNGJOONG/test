@@ -1,0 +1,18 @@
+# Only the server files and wwwroot are needed to build the image (see the COPY lines in Dockerfile).
+# Keeping everything else out makes Container Manager upload and build faster.
+data/
+data-*/
+backups/
+dist/
+runtime/
+e2e/
+scripts/
+.git/
+*.sqlite
+*.sqlite-*
+*.test.mjs
+*.md
+*.cmd
+*.ps1
+.env
+*.log

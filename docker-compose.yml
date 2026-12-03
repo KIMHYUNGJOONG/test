@@ -1,0 +1,50 @@
+services:
+  seaweed-ledger:
+    # The built image gets this name, so Container Manager lists it under 이미지 as seaweed-ledger.
+    image: seaweed-ledger:latest
+    # Always rebuild from the files in this folder when the project is built or started. Without this,
+    # Compose keeps using the existing seaweed-ledger:latest image and uploaded code never takes effect.
+    pull_policy: build
+    build:
+      context: .
+      dockerfile: Dockerfile
+      # On Synology the build step often cannot resolve names on the default bridge network, so
+      # apt-get cannot download packages. Building on the host network uses the NAS's own DNS.
+      network: host
+    init: true
+    restart: unless-stopped
+    # Room for the ledger, PDF rendering (Chromium) and photo OCR; raise it if the logs show out-of-memory restarts.
+    mem_limit: 1536m
+    # The server finishes requests in progress and closes the database before exiting.
+    stop_grace_period: 20s
+    ports:
+      # Only the NAS itself can reach 8788; users come in over HTTPS through the DSM reverse proxy
+      # (https://kim.habeats.co.kr → http://localhost:8788). Change to "8788:8788" only without a proxy.
+      - "127.0.0.1:8788:8788"
+    environment:
+      PORT: "8788"
+      LEDGER_HOST: "0.0.0.0"
+      LEDGER_DB: "/data/ledger.sqlite"
+      # Automatic backups: every 24 hours, keep the latest 14 (set LEDGER_BACKUP: "0" to turn off).
+      LEDGER_BACKUP_DIR: "/data/backups"
+      LEDGER_BACKUP_HOURS: "24"
+      LEDGER_BACKUP_KEEP: "14"
+      # Security: set LEDGER_TRUST_PROXY "1" and LEDGER_SECURE_COOKIE "1" only when an HTTPS reverse proxy
+      # (e.g. Synology DSM reverse proxy) is in front. LEDGER_ALLOW_REGISTER "0" closes self sign-up.
+      LEDGER_TRUST_PROXY: "1"
+      LEDGER_SECURE_COOKIE: "1"
+      LEDGER_ALLOW_REGISTER: "1"
+      LEDGER_IDLE_MINUTES: "120"
+      # 새로 설치할 때 첫 관리자 계정을 만들려면 이 설치 키를 입력해야 합니다. 쓰려면 앞의 #을 지우고 값을 바꾸세요.
+      # LEDGER_SETUP_KEY: "여기에-설치-키"
+      # "1" writes one line per request (time, client IP, method, path, status, duration) to the container log.
+      LEDGER_ACCESS_LOG: "0"
+      TZ: "Asia/Seoul"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8788/api/auth/session').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    volumes:
+      - ./data:/data
